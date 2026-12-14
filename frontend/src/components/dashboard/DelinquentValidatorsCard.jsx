@@ -11,7 +11,7 @@ export default function DelinquentValidatorsCard() {
   const activeCount = current?.activeValidators ?? null;
   
   const getDelinquentStatus = (count) => {
-    if (count === null || count === undefined) return 'healthy';
+    if (!Number.isFinite(count)) return 'unknown';
     if (count < 30) return 'healthy';
     if (count < 80) return 'degraded';
     return 'critical';

@@ -5,7 +5,7 @@ import useNetworkStore from '../../stores/networkStore';
 import { formatNumber } from '../../utils/formatters';
 
 const getValidatorStatus = (count) => {
-  if (count === null || count === undefined) return 'healthy';
+  if (!Number.isFinite(count)) return 'unknown';
   if (count >= 700) return 'healthy';
   if (count >= 600) return 'degraded';
   return 'critical';

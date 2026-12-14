@@ -12,7 +12,7 @@ export default function ConfirmationTimeCard() {
   
   // Confirmation time status thresholds
   const getStatus = (ms) => {
-    if (!ms && ms !== 0) return 'healthy';
+    if (!Number.isFinite(ms)) return 'unknown';
     if (ms < 15000) return 'healthy';      // < 15s: normal finalized confirmation
     if (ms < 20000) return 'degraded';     // 15-20s: slightly elevated
     return 'critical';                      // > 20s: network significantly lagging

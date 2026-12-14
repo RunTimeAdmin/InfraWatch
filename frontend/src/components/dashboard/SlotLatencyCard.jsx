@@ -4,7 +4,7 @@ import MetricCard from '../common/MetricCard';
 import useNetworkStore from '../../stores/networkStore';
 
 const getLatencyStatus = (latency) => {
-  if (!latency && latency !== 0) return 'healthy';
+  if (!Number.isFinite(latency)) return 'unknown';
   if (latency < 500) return 'healthy';
   if (latency < 800) return 'degraded';
   return 'critical';
