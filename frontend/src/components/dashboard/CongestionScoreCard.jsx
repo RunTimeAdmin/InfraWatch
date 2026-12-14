@@ -38,7 +38,7 @@ export default function CongestionScoreCard() {
   const displayScore = score !== null ? Math.round(score) : '—';
   const label = score !== null ? getScoreLabel(score) : '—';
   const color = score !== null ? getScoreColor(score) : '#888888';
-  const status = score !== null ? getScoreStatus(score) : 'healthy';
+  const status = score !== null ? getScoreStatus(score) : 'unknown';
   const [gradientStart, gradientEnd] = score !== null ? getGradientColors(score) : ['#888888', '#666666'];
   
   // SVG semi-circle gauge
@@ -67,7 +67,7 @@ export default function CongestionScoreCard() {
         <p className="text-xs text-text-muted uppercase tracking-wider font-medium">
           Congestion Score
         </p>
-        <TrendingUp className={`w-5 h-5 ${status === 'healthy' ? 'text-accent-green' : status === 'degraded' ? 'text-accent-amber' : 'text-accent-red'}`} />
+        <TrendingUp className={`w-5 h-5 ${status === 'healthy' ? 'text-accent-green' : status === 'degraded' ? 'text-accent-amber' : status === 'critical' ? 'text-accent-red' : 'text-text-muted'}`} />
       </div>
       
       {/* Gauge */}
@@ -160,8 +160,8 @@ export default function CongestionScoreCard() {
       
       {/* Status Badge */}
       <div className="flex items-center justify-end mt-3">
-        <span className={`text-xs px-2 py-1 rounded-full ${status === 'healthy' ? 'bg-accent-green/10 text-accent-green' : status === 'degraded' ? 'bg-accent-amber/10 text-accent-amber' : 'bg-accent-red/10 text-accent-red'}`}>
-          {status === 'healthy' ? 'Healthy' : status === 'degraded' ? 'Degraded' : 'Critical'}
+        <span className={`text-xs px-2 py-1 rounded-full ${status === 'healthy' ? 'bg-accent-green/10 text-accent-green' : status === 'degraded' ? 'bg-accent-amber/10 text-accent-amber' : status === 'critical' ? 'bg-accent-red/10 text-accent-red' : 'bg-text-muted/10 text-text-muted'}`}>
+          {{ healthy: 'Healthy', degraded: 'Degraded', critical: 'Critical' }[status] || 'No data'}
         </span>
       </div>
     </div>

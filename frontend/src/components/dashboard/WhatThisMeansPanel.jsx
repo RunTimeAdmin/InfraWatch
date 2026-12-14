@@ -5,7 +5,10 @@ import { formatNumber } from '../../utils/formatters';
 const getNetworkStatus = (current) => {
   if (!current) return 'unknown';
   
-  const { tps, congestionScore } = current;
+  const { tps } = current;
+  const congestionScore = current.congestionScore ?? current.congestion_score;
+  // null < 60 is true in JavaScript, so check for real numbers before comparing.
+  if (!Number.isFinite(tps) || !Number.isFinite(congestionScore)) return 'unknown';
   
   if (tps > 1500 && congestionScore < 60) return 'healthy';
   if (tps > 500 && congestionScore < 80) return 'degraded';

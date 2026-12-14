@@ -3,13 +3,15 @@ import React from 'react';
 const statusColors = {
   healthy: 'text-accent-green',
   degraded: 'text-accent-amber',
-  critical: 'text-accent-red'
+  critical: 'text-accent-red',
+  unknown: 'text-text-muted'
 };
 
 const statusBgColors = {
   healthy: 'bg-accent-green/10 text-accent-green',
   degraded: 'bg-accent-amber/10 text-accent-amber',
-  critical: 'bg-accent-red/10 text-accent-red'
+  critical: 'bg-accent-red/10 text-accent-red',
+  unknown: 'bg-text-muted/10 text-text-muted'
 };
 
 const trendColors = {
@@ -30,12 +32,13 @@ export default function MetricCard({
   subtitle, 
   trend, 
   trendValue, 
-  status = 'healthy', 
+  status = 'unknown', 
   lucideIcon: Icon,
   children 
 }) {
-  const statusColor = statusColors[status] || statusColors.healthy;
-  const statusBg = statusBgColors[status] || statusBgColors.healthy;
+  // An unrecognized status shows as unknown, never as healthy: a monitor must not fail toward green.
+  const statusColor = statusColors[status] || statusColors.unknown;
+  const statusBg = statusBgColors[status] || statusBgColors.unknown;
   const trendColor = trendColors[trend] || trendColors.neutral;
   const isHealthy = status === 'healthy';
 
@@ -43,9 +46,10 @@ export default function MetricCard({
   const valueHexColors = {
     healthy: '#00ff88',
     degraded: '#ffaa00',
-    critical: '#ff4444'
+    critical: '#ff4444',
+    unknown: '#888888'
   };
-  const valueColor = valueHexColors[status] || valueHexColors.healthy;
+  const valueColor = valueHexColors[status] || valueHexColors.unknown;
 
   return (
     <div 
@@ -93,7 +97,7 @@ export default function MetricCard({
           {subtitle && !trendValue && subtitle}
         </span>
         <span className={`text-xs px-2 py-1 rounded-full ${statusBg}`}>
-          {status === 'healthy' ? 'Healthy' : status === 'degraded' ? 'Degraded' : 'Critical'}
+          {{ healthy: 'Healthy', degraded: 'Degraded', critical: 'Critical' }[status] || 'No data'}
         </span>
       </div>
 

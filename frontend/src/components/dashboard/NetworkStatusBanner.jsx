@@ -4,7 +4,12 @@ import useNetworkStore from '../../stores/networkStore';
 const getNetworkStatus = (current) => {
   if (!current) return { status: 'unknown', label: 'LOADING...', subtitle: 'Connecting to network...', color: '#888888' };
   
-  const { tps, congestionScore } = current;
+  const { tps } = current;
+  const congestionScore = current.congestionScore ?? current.congestion_score;
+  // null < 60 is true in JavaScript, so check for real numbers before comparing.
+  if (!Number.isFinite(tps) || !Number.isFinite(congestionScore)) {
+    return { status: 'unknown', label: 'STATUS UNKNOWN', subtitle: 'Missing TPS or congestion data', color: '#888888' };
+  }
   
   if (tps > 2500 && congestionScore < 60) {
     return { 
